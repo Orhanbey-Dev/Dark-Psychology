@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="normal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Psychology Quiz – Self Improvement 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+    <div id="confettiLayer"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="mode-indicator" id="modeIndicator">
+            <span class="mode-dot"></span>
+            <span id="modeLabel">Normal Mode</span>
+        </div>
+        <div class="top-actions">
+            <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Toggle Sound">🔇</button>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN 1: WELCOME ========== -->
+    <section class="screen active" id="welcomeScreen">
+        <div class="welcome-wrap">
+            <div class="welcome-badge">🧠 2026 Digital Edition</div>
+            <h1 class="welcome-title">
+                <span class="t-line t-line-1">Dark Psychology</span>
+                <span class="t-line t-line-2">Quiz</span>
+                <span class="t-sub">Self Improvement Journey</span>
+            </h1>
+            <div class="sparkle-divider">
+                <span class="sp-dot"></span>
+                <span class="sp-line"></span>
+                <span class="sp-dot"></span>
+            </div>
+            <p class="welcome-desc">Explore your mind safely. Understand patterns. Grow stronger.</p>
+
+            <div class="mode-selector">
+                <h3 class="mode-title">Choose Your Mode</h3>
+                <div class="mode-cards">
+                    <button class="mode-card" data-mode="soft" onclick="selectMode('soft')">
+                        <span class="mc-icon">🌸</span>
+                        <span class="mc-name">Soft</span>
+                        <span class="mc-desc">Gentle & calm</span>
+                    </button>
+                    <button class="mode-card active" data-mode="normal" onclick="selectMode('normal')">
+                        <span class="mc-icon">⚡</span>
+                        <span class="mc-name">Normal</span>
+                        <span class="mc-desc">Balanced focus</span>
+                    </button>
+                    <button class="mode-card" data-mode="relaxing" onclick="selectMode('relaxing')">
+                        <span class="mc-icon">🌊</span>
+                        <span class="mc-name">Relaxing</span>
+                        <span class="mc-desc">Deep & peaceful</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-start" id="startBtn" onclick="beginJourney()">
+                <span class="btn-inner-text">Begin Your Journey</span>
+                <span class="btn-arrow">→</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SCREEN 2: QUIZ ========== -->
+    <section class="screen" id="quizScreen">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="round-info">
+                    <span class="round-label">Round</span>
+                    <span class="round-value" id="roundValue">1 / 5</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="q-info">
+                    <span class="q-label">Q</span>
+                    <span class="q-value" id="qValue">1/40</span>
+                </div>
+            </div>
+
+            <div class="round-title-bar" id="roundTitleBar">
+                <span class="rtb-icon" id="rtbIcon">🔍</span>
+                <span class="rtb-text" id="rtbText">Round 1: Self-Awareness</span>
+            </div>
+
+            <div class="question-card" id="questionCard">
+                <div class="q-number" id="qNumber">Q1</div>
+                <h2 class="q-text" id="qText">Loading...</h2>
+            </div>
+
+            <div class="options-container" id="optionsContainer"></div>
+
+            <div class="quiz-footer">
+                <div class="score-pill">
+                    Progress: <span id="answeredCount">0</span> / 40
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SCREEN 3: FEEDBACK ========== -->
+    <section class="screen" id="feedbackScreen">
+        <div class="feedback-wrap">
+            <div class="fb-icon">📊</div>
+            <h2 class="fb-title">Round Analysis</h2>
+            <p class="fb-subtitle" id="fbSubtitle">Based on your responses...</p>
+            <div class="fb-tips" id="fbTips"></div>
+            <button class="btn-start btn-continue" onclick="continueFromFeedback()">
+                <span class="btn-inner-text">Continue →</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SCREEN 4: PROMISE DAY ========== -->
+    <section class="screen" id="promiseScreen">
+        <div class="promise-wrap">
+            <div class="characters-area">
+                <div class="character char-left" id="charLeft">
+                    <div class="char-body">
+                        <div class="char-head">
+                            <div class="char-eye left"></div>
+                            <div class="char-eye right"></div>
+                            <div class="char-smile"></div>
+                        </div>
+                    </div>
+                    <span class="char-label">Past You</span>
+                </div>
+                <div class="merge-heart" id="mergeHeart">💜</div>
+                <div class="character char-right" id="charRight">
+                    <div class="char-body">
+                        <div class="char-head">
+                            <div class="char-eye left"></div>
+                            <div class="char-eye right"></div>
+                            <div class="char-smile"></div>
+                        </div>
+                    </div>
+                    <span class="char-label">Future You</span>
+                </div>
+            </div>
+            <h2 class="promise-title" id="promiseTitle">Happy Promise Day!</h2>
+            <p class="promise-sub">Together, you can improve yourself!</p>
+            <button class="btn-start btn-continue" onclick="continueFromPromise()">
+                <span class="btn-inner-text">Keep Going →</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SCREEN 5: FINAL ========== -->
+    <section class="screen" id="finalScreen">
+        <div class="final-wrap">
+            <div class="final-glow-orb"></div>
+            <div class="final-emoji">✨</div>
+            <h1 class="final-title" id="finalTitle">Journey Complete!</h1>
+            <div class="final-message" id="finalMessage">
+                <p>You see… This is exactly why I made this quiz.</p>
+                <p>Because understanding yourself is the real power.</p>
+            </div>
+            <div class="final-card">
+                <p>Now take care, keep learning, stay positive.</p>
+                <p class="final-light">Don't mind 🙂</p>
+            </div>
+            <div class="final-stats" id="finalStats">
+                <div class="f-stat">
+                    <span class="fs-val" id="fTotal">40</span>
+                    <span class="fs-label">Answered</span>
+                </div>
+                <div class="f-stat">
+                    <span class="fs-val" id="fRounds">5</span>
+                    <span class="fs-label">Rounds</span>
+                </div>
+                <div class="f-stat">
+                    <span class="fs-val" id="fMode">Normal</span>
+                    <span class="fs-label">Mode</span>
+                </div>
+            </div>
+            <button class="btn-start" onclick="restartQuiz()">
+                <span class="btn-inner-text">🔄 Restart Journey</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
